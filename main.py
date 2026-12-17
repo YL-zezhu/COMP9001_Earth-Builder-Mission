@@ -33,6 +33,7 @@ def serve(demo: bool, port: int, open_browser: bool = True) -> ThreadingHTTPServ
                 return
             paths = {"/": ("index.html", "text/html"),
                      "/game.js": ("game.js", "text/javascript"),
+                     "/ending.js": ("ending.js", "text/javascript"),
                      "/opening.js": ("opening.js", "text/javascript"),
                      "/audio.js": ("audio.js", "text/javascript"),
                      "/style.css": ("style.css", "text/css")}

@@ -17,7 +17,7 @@ class LocalBrowserTests(unittest.TestCase):
         runner.start()
         base = f"http://127.0.0.1:{server.server_port}"
         try:
-            for path in ("/", "/game.js", "/opening.js", "/style.css",
+            for path in ("/", "/game.js", "/ending.js", "/opening.js", "/style.css",
                          "/audio.js", *(f"/assets/audio/{name}" for name in sorted(AUDIO)),
                          "/assets/icefield_environment.png",
                          "/assets/crystal_environment.png",

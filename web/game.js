@@ -13,7 +13,7 @@ const sceneImages = Object.fromEntries(["loading","failure","victory"].map(name=
 }));
 const keys = new Set(), pending = [], shots = [];
 let state = null, mode = "keyboard", lastButtons = [], stick = [0,0], padNow = null;
-let busy = false, lastTick = performance.now(), lastMove = 0, lastRendered = "", tailY = 300;
+let busy = false, lastTick = performance.now(), lastMove = 0, lastRendered = "", tailY = 300, lastPhase = null;
 let workshop = false, deathSelection = 0, rumbling = null;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
@@ -46,6 +46,7 @@ function chooseDeath(){
 }
 E("help-button").onclick=helpOpen; E("close-help").onclick=helpClose;
 E("sound-button").onclick=()=>window.GameAudio?.toggle();
+E("ending-restart").onclick=()=>{stopRumble();put("start");};
 E("card-screen").addEventListener("click",e=>{
   const special=e.target.closest("[data-local]");
   if(special){workshop=special.dataset.local==="workshop";deathSelection=0;lastRendered="";return;}
@@ -63,6 +64,7 @@ document.addEventListener("keydown",e=>{
   if(k==="f"&&!e.repeat){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();return;}
   if(k==="h"&&!e.repeat){E("help").hidden?helpOpen():helpClose();return;}
   if(!E("help").hidden){if(k==="escape")helpClose();return;}
+  if(k==="r"&&state?.phase==="victory"&&!e.repeat){window.EndingAnimation?.replay();return;}
   if(state?.demo && /^[0-6]$/.test(k)&&!e.repeat){stopRumble();put("jump",{destination:Number(k)});return;}
   keys.add(k);if(e.repeat)return;setMode("keyboard");
   if(["enter"," "].includes(k))window.GameAudio?.effect("click",.21,105);
@@ -140,7 +142,10 @@ async function tick(){
     }catch(err){E("toast").textContent=`Game connection lost: ${err.message}`;}
     busy=false;
   }
-  for(let i=shots.length-1;i>=0;i--){shots[i].x+=dt*790;shots[i].life-=dt;if(shots[i].life<=0)shots.splice(i,1);}
+  // Visual bolts must share the server's paused clock, or they drift while gameplay is frozen.
+  if(state?.phase!=="paused")for(let i=shots.length-1;i>=0;i--){
+    shots[i].x+=dt*790;shots[i].life-=dt;if(shots[i].life<=0)shots.splice(i,1);
+  }
   setTimeout(tick,35);
 }
 function hint(items){return items.map(([a,b,label])=>`<span class="hint-item"><b>${kb(a,b)}</b><em>${label}</em></span>`).join("");}
@@ -156,6 +161,12 @@ function panel(content,small=false){return `<div class="veil"></div><section cla
 function renderUI(){
   if(!state)return;
   const s=state,phase=s.phase,active=s.stage<=3?Math.max(0,s.stage-1):2;
+  E("ending").hidden=phase!=="victory";
+  if(phase!==lastPhase){
+    if(phase==="victory")window.EndingAnimation?.start();
+    else if(lastPhase==="victory")window.EndingAnimation?.stop();
+    lastPhase=phase;
+  }
   const quiet=["loading","death","victory"].includes(phase);
   E("hud").hidden=quiet;E("resources").hidden=quiet||s.stage===4;E("equipment").hidden=quiet;
   E("bottom-left").hidden=quiet;E("bottom-right").hidden=quiet;
@@ -208,8 +219,8 @@ function renderUI(){
       `<section class="result-panel"><div class="eyebrow">MISSION INTERRUPTED</div><h1>SHIP SHIELDS DEPLETED</h1><p class="research-pill">◆ &nbsp; RESEARCH SAVED: <strong>${s.profile.research}</strong></p><div class="result-actions"><button class="primary ${deathSelection===0?"selected-action":""}" data-action="start">RESTART · ${kb("ENTER","A")}</button><button class="${deathSelection===1?"selected-action":""}" data-local="workshop">SHIP WORKSHOP</button></div><small>${kb("← / →","LEFT STICK")} SELECT &nbsp; · &nbsp; ${kb("ENTER","A")} CONFIRM</small></section>`;
     prompts=[["← / →","LEFT STICK","SELECT"],["ENTER","A","CONFIRM"],["BACKSPACE","B","BACK"]];
   }else if(phase==="victory"){
-    html=`<section class="victory-panel"><h1>EARTH<br>ASSEMBLED</h1><p>Three signatures secured · Core Warden defeated</p><div class="victory-line"></div><h2>MISSION COMPLETE</h2><button class="primary" data-action="start">NEW EXPEDITION · ${kb("ENTER","A")}</button></section>`;
-    prompts=[["ENTER","A","NEW RUN"]];
+    // The ending overlay owns its text, animation and restart button.
+    html="";
   }
   E("prompt").textContent=message;
   E("control-hint").innerHTML=hint(prompts);

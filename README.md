@@ -30,6 +30,11 @@ Demo mode never changes the save. H opens the complete key guide; F toggles
 fullscreen. For the best visual experience, play in full-screen mode. Press F
 in the game to toggle full-screen.
 
+On the COM601 branch, winning the game automatically plays a 14.5-second Earth
+assembly animation. Press **R** on the ending screen to replay it. Press **Enter**,
+controller **A**, or click **NEW EXPEDITION** to start another run. In demo mode,
+press **6** to jump straight to the animated ending.
+
 ## Sound
 
 All music and sound effects are included locally in `web/assets/audio/` and

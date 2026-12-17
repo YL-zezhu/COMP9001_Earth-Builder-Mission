@@ -38,3 +38,18 @@
 .victory-panel h2{font-size:clamp(17px,1.6vw,29px);letter-spacing:.16em;color:#ffe1a2;margin:0 0 25vh}
 .victory-panel button{padding:15px 28px;font-weight:800;letter-spacing:.08em;font-size:clamp(12px,1.2vw,19px)}
 @media(max-width:760px){#boss-health{top:7%;width:45vw}.boss-health-track{height:9px}#equipment{top:11%}.loading-copy{left:8%;width:84%;top:16%}.loading-dots{margin-top:38vh}.result-panel{width:min(92vw,600px);padding:20px}.victory-panel{left:5%;top:16%;width:60%}.victory-panel h2{margin-bottom:21vh}}
+
+/* COM601 ending: the approved visual demo plays over the victory state. */
+#ending{position:absolute;inset:0;z-index:8;display:grid;place-items:center;overflow:hidden;background:#040c17;color:#e6fff4}
+.ending-stage{position:relative;width:min(100%,177.7vh);max-height:100%;aspect-ratio:1672 / 941;overflow:hidden}
+#ending-scene{display:block;width:100%;height:100%}
+.ending-copy{position:absolute;top:19%;left:5.5%;width:39%;text-shadow:0 3px 18px #00101e;pointer-events:none;font-family:Arial,Helvetica,sans-serif}
+.ending-eyebrow{margin:0 0 1.2em;color:#a6edce;letter-spacing:.23em;font-size:clamp(11px,1vw,17px);font-weight:700}
+.ending-copy h1{margin:0;font-size:clamp(34px,5.6vw,88px);line-height:.96;letter-spacing:.035em;color:#e6fff4}
+.ending-copy p:not(.ending-eyebrow){margin:1.2em 0 1.35em;color:#c8e5e1;font-size:clamp(12px,1.25vw,21px);letter-spacing:.035em}
+.ending-rule{height:3px;width:74%;background:linear-gradient(90deg,#a6edce 35%,#a6edce44 35%,transparent)}
+.ending-copy h2{margin:1.1em 0 0;color:#ffdb91;font-size:clamp(12px,1.55vw,25px);font-weight:700;letter-spacing:.16em}
+#ending-restart{position:absolute;left:5.5%;bottom:5%;padding:12px 20px;font-size:clamp(11px,1.1vw,17px);letter-spacing:.08em}
+.ending-hint{position:absolute;right:2%;bottom:2%;padding:6px 9px;border:1px solid #a6edce77;border-radius:5px;background:#041321af;color:#d4f6ee;font-size:clamp(10px,.82vw,13px);letter-spacing:.08em}
+.ending-hint kbd{display:inline-block;margin-right:.35em;padding:1px 5px;border:1px solid #a6edce;border-radius:3px;color:#a6edce;font:inherit}
+@media(max-width:700px){.ending-copy{top:14%;width:47%}.ending-copy h1{font-size:clamp(24px,5vw,40px)}}
