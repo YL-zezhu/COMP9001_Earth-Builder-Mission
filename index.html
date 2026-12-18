@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth Builder Mission — Ending Animation Demo</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, Arial, sans-serif; background: #040c17; color: #e6fff4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #123246, #040c17 70%); }
+    .stage { position: relative; width: min(100vw, 177.7vh); aspect-ratio: 1672 / 941; overflow: hidden; background: #040c17; box-shadow: 0 0 80px #000b; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .copy { position: absolute; top: 19%; left: 5.5%; width: 39%; text-shadow: 0 3px 18px #00101e; pointer-events: none; }
+    .eyebrow { margin: 0 0 1.2em; color: #a6edce; letter-spacing: .23em; font-size: clamp(11px, 1vw, 17px); font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(34px, 5.6vw, 88px); line-height: .96; letter-spacing: .035em; }
+    .subtitle { margin: 1.2em 0 1.35em; color: #c8e5e1; font-size: clamp(12px, 1.25vw, 21px); letter-spacing: .035em; }
+    .rule { height: 3px; width: 74%; background: linear-gradient(90deg, #a6edce 35%, #a6edce44 35%, transparent); }
+    .status { margin: 1.1em 0 0; color: #ffdb91; font-size: clamp(12px, 1.55vw, 25px); font-weight: 700; letter-spacing: .16em; }
+    .hint { position: absolute; right: 2%; bottom: 2%; padding: 6px 9px; border: 1px solid #a6edce77; border-radius: 5px; background: #041321af; color: #d4f6ee; font-size: clamp(10px, .82vw, 13px); letter-spacing: .08em; }
+    .hint kbd { display: inline-block; margin-right: .35em; padding: 1px 5px; border: 1px solid #a6edce; border-radius: 3px; font: inherit; color: #a6edce; }
+    @media (max-width: 700px) { .copy { top: 14%; width: 47%; } h1 { font-size: clamp(24px, 5vw, 40px); } }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Standalone Earth Builder Mission ending animation demo">
+    <canvas id="scene" width="1672" height="941" aria-hidden="true"></canvas>
+    <section class="copy" aria-live="polite">
+      <p class="eyebrow" id="eyebrow">CORE WARDEN DEFEATED</p>
+      <h1 id="title">REBUILDING<br>EARTH</h1>
+      <p class="subtitle" id="subtitle">Three elements secured · one world to restore</p>
+      <div class="rule"></div>
+      <p class="status" id="status">RETURNING TO EARTH</p>
+    </section>
+    <span class="hint"><kbd>R</kbd> REPLAY</span>
+  </main>
+  <script src="animation.js"></script>
+</body>
+</html>
+
